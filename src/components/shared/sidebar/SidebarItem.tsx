@@ -29,10 +29,11 @@ export const SidebarItem = ({
         font-medium
         transition-all
         duration-200
+        hover:bg-white/30 text-white dark:text-black
 
         ${
           isActive
-            ? "bg-primary text-white"
+            ? "bg-white/30 "
             : "text-text-secondary hover:bg-muted hover:text-text-primary"
         }
 

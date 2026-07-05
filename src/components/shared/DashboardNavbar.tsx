@@ -11,45 +11,19 @@ export const DashboardNavbar = () => {
 
   return (
     <header
-      className="
-        sticky
-        top-0
-        z-30
-        flex
-        h-16
-        items-center
-        justify-between
-        rounded-xl
-        border
-        border-border
-        bg-white
-        px-6
-        shadow-sm
-        dark:bg-dark-light
-      "
+      className="sticky top-0 z-30 flex h-16 items-center justify-between rounded-xl border border-border bg-primary px-6 shadow-sm"
     >
       {/* Left */}
       <div className="flex items-center gap-4">
         <button
           onClick={toggleMobile}
-          className="
-            flex
-            h-10
-            w-10
-            items-center
-            justify-center
-            rounded-lg
-            transition-colors
-            hover:bg-gray-100
-            dark:hover:bg-dark
-            lg:hidden
-          "
+          className="flex h-10 w-10 items-center justify-center rounded-lg transition-colors hover:bg-gray-100 dark:hover:bg-dark lg:hidden"
           aria-label="Open navigation"
         >
           <FiMenu size={20} />
         </button>
 
-        <h1 className="text-xl font-semibold text-dark dark:text-white">
+        <h1 className="text-xl font-semibold text-white dark:text-black">
           Dashboard
         </h1>
       </div>
@@ -58,35 +32,14 @@ export const DashboardNavbar = () => {
       <div className="flex items-center gap-2">
         <button
           onClick={toggleTheme}
-          className="
-            flex
-            h-10
-            w-10
-            items-center
-            justify-center
-            rounded-lg
-            transition-colors
-            hover:bg-gray-100
-            dark:hover:bg-dark
-          "
+          className="flex h-10 w-10 items-center justify-center rounded-full transition-colors bg-white/30 hover:bg-white/50 text-white dark:text-black cursor-pointer"
           aria-label="Toggle theme"
         >
           {darkMode ? <FiSun size={18} /> : <FiMoon size={18} />}
         </button>
 
         <button
-          className="
-            flex
-            h-10
-            w-10
-            items-center
-            justify-center
-            rounded-full
-            bg-primary
-            text-white
-            transition-transform
-            hover:scale-105
-          "
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/30 hover:bg-white/50 text-white dark:text-black cursor-pointer"
           aria-label="Account"
         >
           <FiUser size={18} />

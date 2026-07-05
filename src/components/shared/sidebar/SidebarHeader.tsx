@@ -12,7 +12,7 @@ export const SidebarHeader = ({
   return (
     <div className="flex h-16 items-center justify-between border-b border-border px-4">
       {!collapsed && (
-        <h1 className="truncate text-lg font-semibold text-text-primary">
+        <h1 className="truncate text-lg font-semibold text-white dark:text-black">
           Admin Panel
         </h1>
       )}
@@ -28,6 +28,7 @@ export const SidebarHeader = ({
           rounded-lg
           transition-colors
           hover:bg-muted
+          text-white dark:text-black
         "
       >
         {collapsed ? (

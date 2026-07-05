@@ -11,18 +11,14 @@ interface DesktopSidebarProps {
   routes: IRoute[];
 }
 
-export const DesktopSidebar = ({
-  routes,
-}: DesktopSidebarProps) => {
+export const DesktopSidebar = ({ routes }: DesktopSidebarProps) => {
   const { collapsed, toggleCollapse } = useSidebar();
 
   return (
     <motion.aside
       initial={false}
       animate={{
-        width: collapsed
-          ? SIDEBAR_WIDTH.collapsed
-          : SIDEBAR_WIDTH.expanded,
+        width: collapsed ? SIDEBAR_WIDTH.collapsed : SIDEBAR_WIDTH.expanded,
       }}
       transition={{
         duration: 0.25,

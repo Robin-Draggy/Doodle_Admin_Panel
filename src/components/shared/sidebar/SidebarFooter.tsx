@@ -18,17 +18,17 @@ export const SidebarFooter = ({
             ${collapsed ? "justify-center" : "gap-3"}
           `}
         >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/30 text-white dark:text-black">
             <FiUser size={18} />
           </div>
 
           {!collapsed && (
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-text-primary">
+              <p className="truncate text-sm font-medium text-white dark:text-black">
                 Robin
               </p>
 
-              <p className="truncate text-xs text-text-secondary">
+              <p className="truncate text-xs text-white dark:text-black">
                 Administrator
               </p>
             </div>
@@ -40,11 +40,11 @@ export const SidebarFooter = ({
           to="/settings"
           className={({ isActive }) =>
             `
-              flex items-center rounded-xl px-3 py-3 text-sm font-medium transition-colors
+              flex items-center rounded-xl px-3 py-3 text-sm font-medium transition-colors text-white dark:text-black
               ${
                 isActive
-                  ? "bg-primary text-white"
-                  : "text-text-secondary hover:bg-muted hover:text-text-primary"
+                  ? "bg-white/30 "
+                  : ""
               }
               ${collapsed ? "justify-center" : "gap-3"}
             `
