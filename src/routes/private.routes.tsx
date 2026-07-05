@@ -1,19 +1,14 @@
 import type { IRoute } from "src/interfaces/route.interface";
 import { DashboardLayout } from "src/layouts/dashboard.layout";
-import Dashboard from "src/pages/dashboard/Dashboard";
-
+import { dashboardRoutes } from "./dashboard.routes";
 
 export const privateRoutes: IRoute[] = [
-    {
-        path: "/",
-        name: "",
-        element: <DashboardLayout />,
-        children: [
-            {
-                path: "",
-                name: "",
-                element: <Dashboard />,
-            }
-        ]
-    }
-]
+  {
+    path: "/",
+    element: <DashboardLayout />,
+    meta: {
+      title: "Dashboard Layout",
+    },
+    children: dashboardRoutes,
+  },
+];
