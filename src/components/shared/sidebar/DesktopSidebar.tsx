@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import type { IRoute } from "src/interfaces/route.interface";
 
 import { useSidebar } from "src/context/sidebar.context";
-import { SIDEBAR_WIDTH } from "src/utilities/constants";
+import { SIDEBAR_WIDTH } from "src/utilities/config";
 
 import { SidebarContent } from "./SidebarContent";
 

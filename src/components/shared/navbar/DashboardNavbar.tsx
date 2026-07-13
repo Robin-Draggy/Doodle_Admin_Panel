@@ -7,8 +7,6 @@ export const DashboardNavbar = () => {
   const { mobileOpen, toggleMobile } = useSidebar();
   const { darkMode, toggleTheme } = useTheme();
 
-  console.log("drawer", mobileOpen)
-
   return (
     <header
       className="sticky top-0 z-30 flex h-16 items-center justify-between rounded-xl border border-border bg-primary px-6 shadow-sm"
