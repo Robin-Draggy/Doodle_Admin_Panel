@@ -21,7 +21,6 @@ import {
   getSortLabel,
   isSorted,
 } from "./utils/sortHelpers";
-import { createActionsColumn } from "./utils/createActionsColumn";
 
 export function DataTable<T>({
   data,
@@ -33,7 +32,6 @@ export function DataTable<T>({
   className = "",
   selectable = false,
   bulkActions,
-  rowActions,
   getRowId,
 }: DataTableProps<T>) {
   if (selectable && !getRowId) {
@@ -75,6 +73,7 @@ export function DataTable<T>({
   const {
     isSelected,
     toggleRow,
+    selectedIds,
     toggleAll,
     allSelected,
     partiallySelected,
@@ -91,36 +90,24 @@ export function DataTable<T>({
   );
 
   const displayColumns = useMemo(() => {
-    const result: DataTableColumn<T>[] = [];
-
-    if (selectable) {
-      result.push(
-        createSelectionColumn({
-          allSelected,
-          partiallySelected,
-          toggleAll,
-          isSelected,
-          toggleRow,
-          getRowId,
-        }),
-      );
+    if (!selectable) {
+      return columns;
     }
 
-    result.push(...columns);
-
-    if (rowActions?.length) {
-      result.push(
-        createActionsColumn({
-          actions: rowActions,
-        }),
-      );
-    }
-
-    return result;
+    return [
+      createSelectionColumn({
+        allSelected,
+        partiallySelected,
+        toggleAll,
+        isSelected,
+        toggleRow,
+        getRowId,
+      }),
+      ...columns,
+    ];
   }, [
     columns,
     selectable,
-    rowActions,
     allSelected,
     partiallySelected,
     toggleAll,
@@ -169,11 +156,14 @@ export function DataTable<T>({
       <div className="overflow-x-auto">
         <DataTableToolbar search={search} onSearchChange={setSearch} />
 
-        <DataTableBulkActions
-          selectedCount={selectedCount}
-          onClearSelection={clearSelection}
-          actions={bulkActions}
-        />
+        {selectable && (
+          <DataTableBulkActions
+            selectedCount={selectedCount}
+            onClearSelection={clearSelection}
+            selectedIds={selectedIds}
+            actions={bulkActions}
+          />
+        )}
 
         <table className="min-w-full border-collapse">
           <DataTableHeader

@@ -1,18 +1,20 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { FiCheckCircle, FiX } from "react-icons/fi";
-import type { ReactNode } from "react";
-import { PrimaryButton } from "../button/primary.button";
+import type { BulkAction } from "./types";
+import { BulkActionButton, OutlineBulkActionButton } from "../button/bulk.button";
 
 interface DataTableBulkActionsProps {
   selectedCount: number;
+  selectedIds: Array<string | number>;
+  actions?: BulkAction[];
   onClearSelection: () => void;
-  actions?: ReactNode;
 }
 
 export function DataTableBulkActions({
   selectedCount,
   onClearSelection,
   actions,
+  selectedIds,
 }: DataTableBulkActionsProps) {
   return (
     <AnimatePresence initial={false}>
@@ -28,20 +30,36 @@ export function DataTableBulkActions({
             <div className="flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
               <FiCheckCircle size={16} />
               <span>
-                {selectedCount} {selectedCount === 1 ? "item" : "items"} selected
+                {selectedCount} {selectedCount === 1 ? "item" : "items"}{" "}
+                selected
               </span>
             </div>
 
-            {actions && (
-              <div className="flex flex-wrap items-center gap-2">
-                {actions}
-              </div>
-            )}
+            {actions?.map((action, index) => {
+              // First action uses filled style, rest use outline
+              const isFirst = index === 0;
+              const ButtonComponent = isFirst ? BulkActionButton : OutlineBulkActionButton;
+              
+              return (
+                <ButtonComponent
+                  key={action.label}
+                  label={action.label}
+                  icon={action.icon}
+                  variant={action.variant || "primary"}
+                  onClick={action.onClick}
+                  selectedIds={selectedIds}
+                />
+              );
+            })}
           </div>
 
-          <PrimaryButton onClick={onClearSelection}>
+          <button
+            onClick={onClearSelection}
+            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200 transition-colors duration-200 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
+          >
             <FiX size={16} />
-          </PrimaryButton>
+            <span>Clear Selection</span>
+          </button>
         </motion.div>
       )}
     </AnimatePresence>

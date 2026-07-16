@@ -1,10 +1,23 @@
-import React from "react";
-import { FaEye, FaEdit, FaTrash } from 'react-icons/fa';
+import React, { useState } from "react";
+import { FaTrash, FaFileExport } from "react-icons/fa";
+import { ActionButtons } from "src/components/ui/button/action.buttons";
 import { DataTable } from "src/components/ui/data-table/DataTable";
 import type { DataTableColumn } from "src/components/ui/data-table/types";
+import { DeleteModal } from "src/components/ui/modal/Delete.modal";
 import { sampleData, type User } from "src/mockdata/dashboard.data";
 
 const Dashboard: React.FC = () => {
+  // Single delete states
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [selectedUser, setSelectedUser] = useState<User | null>(null);
+  
+  // Bulk delete states
+  const [isBulkDeleteModalOpen, setIsBulkDeleteModalOpen] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<Array<string | number>>([]);
+  
+  // Loading state
+  const [isDeleting, setIsDeleting] = useState(false);
+
   // Handler functions
   const handleView = (user: User) => {
     // Implement view logic
@@ -16,39 +29,56 @@ const Dashboard: React.FC = () => {
     console.log("Edit user:", user);
   };
 
-  const handleDelete = (user: User) => {
-    // Implement delete logic with confirmation
-      console.log("Delete user:", user);
+  // Single delete handlers
+  const handleDeleteClick = (user: User) => {
+    setSelectedUser(user);
+    setIsDeleteModalOpen(true);
   };
 
-  // Action Buttons Component
-  const ActionButtons: React.FC<{ user: User }> = ({ user }) => {
-    return (
-      <div className="flex items-center gap-2">
-        <button
-          onClick={() => handleView(user)}
-          className="p-1.5 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-lg transition-colors duration-200"
-          aria-label="View user"
-        >
-          <FaEye className="w-4 h-4" />
-        </button>
-        <button
-          onClick={() => handleEdit(user)}
-          className="p-1.5 text-amber-600 hover:text-amber-800 hover:bg-amber-50 rounded-lg transition-colors duration-200"
-          aria-label="Edit user"
-        >
-          <FaEdit className="w-4 h-4" />
-        </button>
-        <button
-          onClick={() => handleDelete(user)}
-          className="p-1.5 text-red-600 hover:text-red-800 hover:bg-red-50 rounded-lg transition-colors duration-200"
-          aria-label="Delete user"
-        >
-          <FaTrash className="w-4 h-4" />
-        </button>
-      </div>
-    );
+  const handleDeleteConfirm = async () => {
+    setIsDeleting(true);
+    try {
+      // Your delete API call
+      // await deleteUser(selectedUser?.id);
+      console.log("Deleted user:", selectedUser);
+      setIsDeleteModalOpen(false);
+      setSelectedUser(null);
+      // Optionally refresh data or show success message
+    } catch (error) {
+      console.error("Delete failed:", error);
+    } finally {
+      setIsDeleting(false);
+    }
   };
+
+  // Bulk delete handlers
+  const handleBulkDeleteClick = (ids: Array<string | number>) => {
+    setSelectedIds(ids);
+    setIsBulkDeleteModalOpen(true);
+  };
+
+  const handleBulkDeleteConfirm = async () => {
+    setIsDeleting(true);
+    try {
+      // Your bulk delete API call
+      // await deleteMultipleUsers(selectedIds);
+      console.log("Deleted users:", selectedIds);
+      setIsBulkDeleteModalOpen(false);
+      setSelectedIds([]);
+      // Optionally refresh data or show success message
+    } catch (error) {
+      console.error("Bulk delete failed:", error);
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
+  // Bulk export handler
+  const handleBulkExport = (ids: Array<string | number>) => {
+    console.log("Bulk Export", ids);
+    // Your bulk export logic here
+  };
+
 
   const columns: DataTableColumn<User>[] = [
     {
@@ -103,7 +133,15 @@ const Dashboard: React.FC = () => {
       header: "Actions",
       cell: ({ row }: { row: { original: User } }) => {
         const user = row.original;
-        return <ActionButtons user={user} />;
+        return (
+          <ActionButtons
+            item={user}
+            onView={handleView}
+            onEdit={handleEdit}
+            onDelete={handleDeleteClick}
+            actions={[ "edit", "delete"]} // All actions
+          />
+        );
       },
     },
   ];
@@ -124,6 +162,58 @@ const Dashboard: React.FC = () => {
         pageSizeOptions={[10, 25, 50, 100]}
         getRowId={(row) => row.id}
         selectable
+        bulkActions={[
+          {
+            label: "Delete",
+            icon: <FaTrash />,
+            variant: "danger",
+            onClick: handleBulkDeleteClick,
+          },
+          {
+            label: "Export",
+            icon: <FaFileExport />,
+            variant: "secondary",
+            onClick: handleBulkExport,
+          },
+        ]}
+      />
+
+      {/* Single Delete Modal */}
+      <DeleteModal
+        isOpen={isDeleteModalOpen}
+        onClose={() => {
+          setIsDeleteModalOpen(false);
+          setSelectedUser(null);
+        }}
+        onConfirm={handleDeleteConfirm}
+        title="Delete User"
+        message="Are you sure you want to delete this user? This will remove all their data from the system."
+        itemName={selectedUser ? `${selectedUser.firstName} ${selectedUser.lastName}` : undefined}
+        itemType="User"
+        isDeleting={isDeleting}
+        confirmText="Delete User"
+        cancelText="Cancel"
+        variant="danger"
+        size="md"
+      />
+
+      {/* Bulk Delete Modal */}
+      <DeleteModal
+        isOpen={isBulkDeleteModalOpen}
+        onClose={() => {
+          setIsBulkDeleteModalOpen(false);
+          setSelectedIds([]);
+        }}
+        onConfirm={handleBulkDeleteConfirm}
+        title="Delete Selected Users"
+        message={`Are you sure you want to delete ${selectedIds.length} selected users? This will remove all their data from the system.`}
+        itemName={`${selectedIds.length} users`}
+        itemType="Users"
+        isDeleting={isDeleting}
+        confirmText={`Delete ${selectedIds.length} Users`}
+        cancelText="Cancel"
+        variant="danger"
+        size="md"
       />
     </div>
   );

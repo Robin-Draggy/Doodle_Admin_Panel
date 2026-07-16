@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import type { RowAction } from "./row-actions/types";
 
 export type DataTableAlign = "left" | "center" | "right";
 
@@ -44,7 +43,6 @@ export interface DataTableProps<T> {
   selectable?: boolean;
   bulkActions?: ReactNode;
   getRowId?: (row: T) => string | number;
-  rowActions?: RowAction<T>[];
 }
 
 export interface DataTablePaginationProps {
@@ -70,4 +68,14 @@ export interface DataTablePaginationProps {
 export interface BuildPagesOptions {
   totalPages: number;
   currentPage: number;
+}
+
+
+export interface BulkAction {
+  label: string;
+  icon?: React.ReactNode;
+
+  variant?: "primary" | "danger" | "secondary";
+
+  onClick: (selectedIds: Array<string | number>) => void;
 }
