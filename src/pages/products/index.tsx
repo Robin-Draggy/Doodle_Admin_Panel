@@ -198,7 +198,7 @@ export const Products: React.FC = () => {
 
   return (
     <>
-    <div className="w-full h-[83vh] p-4">
+    <div className="w-full p-4">
     <TablePage
       title="Products"
       subtitle="Manage your product catalog"
